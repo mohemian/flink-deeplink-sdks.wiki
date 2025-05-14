@@ -36,11 +36,50 @@ The FLINK.deeplink system provides an enterprise ready solution for **deferred d
 
 The Routing Site is a self-contained web application. It handles incoming deep links and prepares context information for the mobile SDKs.
 
-- Deployed as a Docker container
-- Accepts configuration via environment variables
+- It can be deployed as a Docker container
+- It accepts configuration via environment variables
+
+### Deep Link Forwarding Rules
+
+When handing users off to the FLINK.deeplink Routing Site, the original deep link must be passed as a URL-encoded parameter.
+
+#### Parameter Specification
+
+**Parameter Name**
+
+- Name: deeplink
+- Case: Sensitive
+- Required: Yes
+
+**Parameter Value**
+
+- Must be URL-encoded
+- Must be a valid URL
+- Must match the configured allowed origin domain (see `DEEP_LINK_ORIGIN` below)
+
+### URL Structure
+
+```
+https://flink.example.com?deeplink=<url-encoded-original-deep-link>
+```
+
+Where `flink.example.com` is where you are hosting the routing site.
+
+#### Examples
+
+Basic Deep Link
+- Original: `https://example.com/products`
+- Forwarding URL: https://flink.example.com?deeplink=https%3A%2F%2Fexample.com%2Fproducts
+
+Deep Link with Query Parameters
+- Original: https://example.com/products?id=123&color=blue
+- Forwarding URL: https://flink.example.com?deeplink=https%3A%2F%2Fexample.com%2Fproducts%3Fid%3D123%26color%3Dblue
+
+Deep Link with Special Characters
+- Original: https://example.com/products/über-product
+- Forwarding URL: https://flink.example.com?deeplink=https%3A%2F%2Fexample.com%2Fproducts%2F%C3%BCber-product
 
 ### Deployment via Docker
-
 
 ```
 # Step 1: Authenticate Docker with AWS ECR
@@ -79,7 +118,7 @@ ANDROID_STORE_URL=https://play.google.com/(...)
 # A unique identifier for the app that should handle the deep link (e.g., bundle identifier or package name)
 DEEP_LINK_TARGET_APP_IDENTIFIER=com.example.app
 
-# The origin of your original deep link
+# The allowed origin domain of your original deep link
 DEEP_LINK_ORIGIN=https://example.com
 
 ```
