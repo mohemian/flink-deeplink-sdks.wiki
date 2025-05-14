@@ -1,5 +1,3 @@
-# FLINK.deeplink Enterprise – System Overview & SDKs
-
 The FLINK.deeplink system provides an enterprise ready solution for **deferred deep linking**. It ensures a seamless transition from web to app by capturing user intent at click-time and restoring it post-install.
 
 ---
