@@ -1,7 +1,5 @@
 The FLINK.deeplink system offers an enterprise-ready solution for deferred deep linking, ensuring a seamless user journey from web to app. It captures user intent at click-time and restores it post-install, enabling smooth onboarding and contextual routing across mobile platforms.
 
----
-
 ## 📦 Components
 
 **Routing Site:**
@@ -16,8 +14,6 @@ A native Swift SDK that retrieves the cached deep link data and reconstructs the
 
 A native Kotlin SDK providing the same functionality as the iOS SDK. (Documentation coming soon)
 
----
-
 ## 🛡️ System Flow
 
 1. A user clicks a deep link.
@@ -28,8 +24,6 @@ A native Kotlin SDK providing the same functionality as the iOS SDK. (Documentat
 4. The user installs the app.
 5. On first app launch, the SDK retrieves and reconstructs the deep link.
 6. Your app uses the deep link to navigate the user to the relevant screen or flow.
-
----
 
 ## 🚀 Routing Site
 
@@ -74,7 +68,7 @@ With special characters
 - Original: `https://example.com/products/über-product`
 - Forwarding: `https://flink.example.com?deeplink=https%3A%2F%2Fexample.com%2Fproducts%2F%C3%BCber-product`
 
-### 🐳 Deployment via Docker (AWS ECR)
+### Deployment via Docker (AWS ECR)
 
 ```
 # Step 1: Authenticate Docker with AWS ECR
@@ -89,7 +83,7 @@ docker run -p 3000:3000 --env-file .env.example \
   <aws-account-id>.dkr.ecr.<region>.amazonaws.com/flink-deeplink-site:latest
 ```
 
-### 🌱 Required Environment Variables
+Required configuration can be supplied via environment variables:
 
 ```
 # .env.example — FLINK.deeplink Routing Site Configuration
@@ -213,7 +207,7 @@ struct ContentView: View {
 
 ## 🤖 Android SDK
 
-*Coming soon*
+The Android SDK is available. Documentation will be added soon.
 
 ## License
 
