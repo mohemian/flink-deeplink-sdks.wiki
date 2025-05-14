@@ -209,6 +209,6 @@ struct ContentView: View {
 
 The Android SDK is available. Documentation will be added soon.
 
-## License
+## 📕 License
 
 The FLINK.deeplink mobile SDKs are licensed under a proprietary license as specified in [LICENSE](https://github.com/mohemian/flink-deeplink-sdks/blob/main/LICENSE).
