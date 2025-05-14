@@ -1,30 +1,33 @@
-The FLINK.deeplink system provides an enterprise ready solution for **deferred deep linking**. It ensures a seamless transition from web to app by capturing user intent at click-time and restoring it post-install.
+The FLINK.deeplink system offers an enterprise-ready solution for deferred deep linking, ensuring a seamless user journey from web to app. It captures user intent at click-time and restores it post-install, enabling smooth onboarding and contextual routing across mobile platforms.
 
 ---
 
 ## 📦 Components
 
-1. **Routing Site**  
-  A server-rendered web application that encodes deep link parameters and stores them on the user’s device before redirecting to the app store.
+**Routing Site:**
 
-2. **iOS SDK**  
-  A native Swift SDK that reads and decodes previously stored deep link parameters and reconstructs the original deep link URL in-app.
+A server-rendered web application that encodes deep link parameters, securely caches them on the user’s device, and redirects to the appropriate app store.
 
-3. **Android SDK**
-  A native Kotlin SDK that reads and decodes previously stored deep link parameters and reconstructs the original deep link URL in-app.
+**iOS SDK**
+
+A native Swift SDK that retrieves the cached deep link data and reconstructs the original URL inside your app.
+
+**Android SDK**
+
+A native Kotlin SDK providing the same functionality as the iOS SDK. (Documentation coming soon)
 
 ---
 
-## 🧭 System Flow
+## 🛡️ System Flow
 
-1. A user clicks a deep link
-1. The deep link is handled by the integrators web server which hands off the user to the FLINK.deeplink Routing Site
-2. The FLINK.deeplink Routing Site:
-   - Stores the original deep link on the users device
-   - Redirects them to the appropriate store (App Store on iOS, Play Store on Android)
-3. The user installs the app from the store
-4. On app launch, the SDK reconstructs the original deep link
-5. The app can then use the deep link to navigate the user to the correct screen.
+1. A user clicks a deep link.
+2. The link is handled by the integrator’s web server, which forwards the user to the FLINK.deeplink Routing Site.
+3. The Routing Site:
+  - Caches the original deep link on the user’s device.
+  - Redirects the user to the correct store (App Store or Play Store).
+4. The user installs the app.
+5. On first app launch, the SDK retrieves and reconstructs the deep link.
+6. Your app uses the deep link to navigate the user to the relevant screen or flow.
 
 ---
 
@@ -32,96 +35,89 @@ The FLINK.deeplink system provides an enterprise ready solution for **deferred d
 
 ### Overview
 
-The Routing Site is a self-contained web application. It handles incoming deep links and prepares context information for the mobile SDKs.
+The Routing Site is a self-contained, server-side-rendered web app (built with Next.js). It transforms incoming links into securely cached tokens for later retrieval by the mobile SDKs.
 
-- It can be deployed as a Docker container
-- It accepts configuration via environment variables
+- Distributed as a Docker image via AWS ECR.
+- Configured via .env file or runtime environment variables.
 
 ### Deep Link Forwarding Rules
 
-When handing users off to the FLINK.deeplink Routing Site, the original deep link must be passed as a URL-encoded parameter.
+When forwarding users to the Routing Site, the original deep link must be passed as a URL-encoded query parameter named deeplink.
 
-#### Parameter Specification
+**Parameter Details**
 
-**Parameter Name**
-
-- Name: deeplink
-- Case: Sensitive
+- Name: `deeplink`
 - Required: Yes
+- Case-sensitive: Yes
+- Value: Must be a valid, URL-encoded HTTPS link.
+- Domain Restriction: Must match the allowed origin domain (`DEEP_LINK_ORIGIN`).
 
-**Parameter Value**
-
-- Must be URL-encoded
-- Must be a valid URL
-- Must match the configured allowed origin domain (see `DEEP_LINK_ORIGIN` below)
-
-### URL Structure
+**URL Format**
 
 ```
 https://flink.example.com?deeplink=<url-encoded-original-deep-link>
 ```
 
-Where `flink.example.com` is where you are hosting the routing site.
+Replace `flink.example.com` with your actual hosted Routing Site domain.
 
-#### Examples
+**Examples**
 
-Basic Deep Link
+Basic link
 - Original: `https://example.com/products`
-- Forwarding URL: https://flink.example.com?deeplink=https%3A%2F%2Fexample.com%2Fproducts
+- Forwarding: `https://flink.example.com?deeplink=https%3A%2F%2Fexample.com%2Fproducts`
 
-Deep Link with Query Parameters
-- Original: https://example.com/products?id=123&color=blue
-- Forwarding URL: https://flink.example.com?deeplink=https%3A%2F%2Fexample.com%2Fproducts%3Fid%3D123%26color%3Dblue
+With query parameters
+- Original: `https://example.com/products?id=123&color=blue`
+- Forwarding: `https://flink.example.com?deeplink=https%3A%2F%2Fexample.com%2Fproducts%3Fid%3D123%26color%3Dblue`
 
-Deep Link with Special Characters
-- Original: https://example.com/products/über-product
-- Forwarding URL: https://flink.example.com?deeplink=https%3A%2F%2Fexample.com%2Fproducts%2F%C3%BCber-product
+With special characters
+- Original: `https://example.com/products/über-product`
+- Forwarding: `https://flink.example.com?deeplink=https%3A%2F%2Fexample.com%2Fproducts%2F%C3%BCber-product`
 
-### Deployment via Docker
+### 🐳 Deployment via Docker (AWS ECR)
 
 ```
 # Step 1: Authenticate Docker with AWS ECR
 aws ecr get-login-password --region <region> \
   | docker login --username AWS --password-stdin <aws-account-id>.dkr.ecr.<region>.amazonaws.com
 
-# Step 2: Pull the latest image of the routing site
+# Step 2: Pull the Routing Site image
 docker pull <aws-account-id>.dkr.ecr.<region>.amazonaws.com/flink-deeplink-site:latest
 
-# Step 3: Run the container using a local environment file
+# Step 3: Run the container with your environment configuration
 docker run -p 3000:3000 --env-file .env.example \
   <aws-account-id>.dkr.ecr.<region>.amazonaws.com/flink-deeplink-site:latest
-
 ```
 
-The following environment variable sneed to be configured for the routing site to work
+### 🌱 Required Environment Variables
 
 ```
 # .env.example — FLINK.deeplink Routing Site Configuration
 
 # Display name of your app
-APP_NAME=(...)
+APP_NAME=Bagel Buddy
 
 # Short description of your app
-APP_DESCRIPTION=(...)
+APP_DESCRIPTION=Order fresh, handcrafted bagels from the best local bagel shops for pickup or delivery.
 
-# Direct URL to your app icon (must be HTTPS).
+# Direct URL to your app icon (must be HTTPS)
 APP_ICON_URL=https://(...).jpg
 
-# iOS App Store URL of your app
+# iOS App Store URL
 IOS_STORE_URL=https://apps.apple.com/(...)
 
-# Google Play Store URL of your app
+# Google Play Store URL
 ANDROID_STORE_URL=https://play.google.com/(...)
 
-# A unique identifier for the app that should handle the deep link (e.g., bundle identifier or package name)
+# Unique app identifier (e.g. bundle ID or package name). Must match what is specified for the mobile SDKs.
 DEEP_LINK_TARGET_APP_IDENTIFIER=com.example.app
 
-# The allowed origin domain of your original deep link
+# Allowed origin domain for incoming deep links
 DEEP_LINK_ORIGIN=https://example.com
-
 ```
 
-You’ll receive access to the container image and registry token upon request.
+Access to the private container image and registry token is provided on request.
+
 
 ## 🍎 iOS SDK
 
@@ -163,7 +159,7 @@ let flink = DeepLink(config: .init(
 
 The configuration options include:
 - `retrievalType`: Specifies when to retrieve the deep link (`.always` to retrieve on each invocation, or `.deferred` to only retrieve once after installation)
-- `targetAppIdentifier`: The deep link's target app identifier, as specified in your FLINK.deeplink Routing Site configuration.
+- `targetAppIdentifier`: The deep link's target app identifier, as specified in your FLINK.deeplink Routing Site configuration (`DEEP_LINK_TARGET_APP_IDENTIFIER`).
 
 3. Retrieve the deferred deep link:
 
