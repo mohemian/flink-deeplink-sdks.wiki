@@ -29,8 +29,6 @@ A native Kotlin SDK providing the same functionality as the iOS SDK. (Documentat
 
 ### Overview
 
-Overview
-
 The FLINK.deeplink Routing Site is available in two distinct deployment models to suit different operational needs:
 
 - **Enterprise (Self-hosted) Deployment**: A containerized solution intended for organizations who prefer to host the Routing Site themselves, often within their own infrastructure or cloud environment. This model is fully described below, including Docker setup and configuration.
@@ -41,6 +39,8 @@ The FLINK.deeplink Routing Site is available in two distinct deployment models t
 The Routing Site is a self-contained web app. It transforms incoming links into device-cached tokens for later retrieval by the mobile SDKs.
 
 ### Deep Link Forwarding Rules
+
+> ⚠️ For the Enterprise (Self-hosted) deployment, deep links must never contain sensitive information (e.g., personal identifiers, authentication tokens, or secrets). All incoming deep links are considered untrusted and should be validated or sanitized by your app before use.
 
 When forwarding users to the Routing Site, the original deep link must be passed as a URL-encoded query parameter named deeplink.
 
@@ -76,7 +76,7 @@ With special characters
 
 ### Deployment via Docker (AWS ECR)
 
-This section describes how to deploy the Enterprise (Self-hosted) version of the Routing Site using Docker and AWS ECR. If you are using the Managed Deployment, no action is needed here — hosting is handled for you.
+> ℹ️ This section describes how to deploy the Enterprise (Self-hosted) version of the Routing Site using Docker and AWS ECR. If you are using the Managed Deployment, no action is needed here — hosting is handled for you.
 
 ```
 # Step 1: Authenticate Docker with AWS ECR
