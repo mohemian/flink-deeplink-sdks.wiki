@@ -155,7 +155,8 @@ import FlinkDeepLink
 ```swift
 let flink = DeepLink(config: .init(
     retrievalType: .always,
-    targetAppIdentifier: "com.your.app.identifier"
+    targetAppIdentifier: "com.your.app.identifier",
+    licenseKey: "<the license key you received>"
 ))
 ```
 
@@ -186,7 +187,8 @@ import FlinkDeepLink
 struct ContentView: View {
     let flink = DeepLink(config: .init(
         retrievalType: .deferred,
-        targetAppIdentifier: "com.flinklink.demo"
+        targetAppIdentifier: "com.flinklink.demo",
+        licenseKey: "<the license key you received>"
     ))
 
     @State private var deepLink: String? = nil
