@@ -29,10 +29,16 @@ A native Kotlin SDK providing the same functionality as the iOS SDK. (Documentat
 
 ### Overview
 
-The Routing Site is a self-contained, server-side-rendered web app (built with Next.js). It transforms incoming links into securely cached tokens for later retrieval by the mobile SDKs.
+Overview
 
-- Distributed as a Docker image via AWS ECR.
-- Configured via .env file or runtime environment variables.
+The FLINK.deeplink Routing Site is available in two distinct deployment models to suit different operational needs:
+
+- **Enterprise (Self-hosted) Deployment**: A containerized solution intended for organizations who prefer to host the Routing Site themselves, often within their own infrastructure or cloud environment. This model is fully described below, including Docker setup and configuration.
+- **Managed Deployment (Hosted)**: For partners who prefer not to manage their own infrastructure, a hosted version of the Routing Site is also available. This eliminates the need for self-hosting and operational maintenance.
+
+> To request access to either a managed environment, please contact us to initiate onboarding and provisioning.
+
+The Routing Site is a self-contained web app. It transforms incoming links into device-cached tokens for later retrieval by the mobile SDKs.
 
 ### Deep Link Forwarding Rules
 
@@ -69,6 +75,8 @@ With special characters
 - Forwarding: `https://flink.example.com?deeplink=https%3A%2F%2Fexample.com%2Fproducts%2F%C3%BCber-product`
 
 ### Deployment via Docker (AWS ECR)
+
+This section describes how to deploy the Enterprise (Self-hosted) version of the Routing Site using Docker and AWS ECR. If you are using the Managed Deployment, no action is needed here — hosting is handled for you.
 
 ```
 # Step 1: Authenticate Docker with AWS ECR
