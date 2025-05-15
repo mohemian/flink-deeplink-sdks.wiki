@@ -34,7 +34,7 @@ The FLINK.deeplink Routing Site is available in two distinct deployment models t
 - **Enterprise (Self-hosted) Deployment**: A containerized solution intended for organizations who prefer to host the Routing Site themselves, often within their own infrastructure or cloud environment. This model is fully described below, including Docker setup and configuration.
 - **Managed Deployment (Hosted)**: For partners who prefer not to manage their own infrastructure, a hosted version of the Routing Site is also available. This eliminates the need for self-hosting and operational maintenance.
 
-> To request access to either a managed environment, please contact us to initiate onboarding and provisioning.
+> 📨 To request access to either a managed environment, please contact us to initiate onboarding and provisioning.
 
 The Routing Site is a self-contained web app. It transforms incoming links into device-cached tokens for later retrieval by the mobile SDKs.
 
