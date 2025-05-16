@@ -87,7 +87,7 @@ aws ecr get-login-password --region eu-central-1 \
   | docker login --username AWS --password-stdin 897649280006.dkr.ecr.eu-central-1.amazonaws.com
 
 # Step 2: Pull the Routing Site image
-docker pull 897649280006.dkr.ecr.eu-central-1.amazonaws.com/mohemian-flink-deeplink-site:lates
+docker pull 897649280006.dkr.ecr.eu-central-1.amazonaws.com/mohemian-flink-deeplink-site:latest
 
 # Step 3: Run the container with your environment configuration
 docker run -p 3000:3000 --env-file .env.example \
