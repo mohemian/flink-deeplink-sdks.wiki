@@ -229,7 +229,7 @@ maven { url = uri("https://raw.githubusercontent.com/mohemian/flink-deeplink-sdk
 
 Add dependency
 ```kotlin
-implementation("com.flinklink.deeplink:android-sdk:<version>")
+implementation("com.flinklink.deeplink:android-sdk:1.0.0-beta")
 ```
 
 ### Define config
