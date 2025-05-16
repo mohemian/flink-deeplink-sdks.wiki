@@ -220,8 +220,6 @@ struct ContentView: View {
 
 ## 🤖 Android SDK
 
-## 🤖 Android SDK
-
 ### Configure dependency
 
 Add repository
