@@ -123,7 +123,6 @@ DEEP_LINK_ORIGIN=https://example.com
 
 Access to the private container image and registry token is provided on request.
 
-
 ## 🍎 iOS SDK
 
 ### Installation
@@ -221,7 +220,50 @@ struct ContentView: View {
 
 ## 🤖 Android SDK
 
-The Android SDK is available. Documentation will be added soon.
+## 🤖 Android SDK
+
+### Configure dependency
+
+Add repository
+```kotlin
+maven { url = uri("https://raw.githubusercontent.com/mohemian/flink-deeplink-sdks/master") }
+```
+
+Add dependency
+```kotlin
+implementation("com.flinklink.deeplink:android-sdk:<version>")
+```
+
+### Define config
+```kotlin
+private val config = DeepLinkConfig(
+    retrievalPolicy = DeepLinkRetrievalPolicy.DEFERRED,
+    targetAppIdentifier = "com.your.app.identifier",
+    licenseKey = "<the license key you received>"
+)
+```
+
+The configuration options include:
+- `retrievalPolicy`: Specifies when to retrieve the deep link (`ALWAYS` to retrieve on each invocation, or `DEFERREF` to only retrieve once after installation)
+- `targetAppIdentifier`: The deep link's target app identifier, as specified in your FLINK.deeplink Routing Site configuration (`DEEP_LINK_TARGET_APP_IDENTIFIER`).
+- `licenseKey`: The license key you received with your activation
+
+#### Retrieve deep link and handle result in launcher Activity
+```kotlin
+FlinkDeepLink.retrieveDeepLink(this, config)
+    .onSuccess { /* handle success, might be null */ }
+    .onFailure { /* handle failure */ }
+```
+⚠️ Note that this method should only be called when the application is in the foreground. Eg:
+```kotlin
+override fun onWindowFocusChanged(hasFocus: Boolean) {
+    super.onWindowFocusChanged(hasFocus)
+    if (hasFocus) {
+        FlinkDeepLink.retrieveDeepLink(this, config)
+        //...
+    }
+}
+```
 
 ## 📕 License
 
