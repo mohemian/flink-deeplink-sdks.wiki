@@ -79,13 +79,11 @@ With special characters
 > ℹ️ This section describes how to deploy the Enterprise (Self-hosted) version of the Routing Site using Docker and AWS ECR. If you are using the Managed Deployment, no action is needed here — hosting is handled for you.
 
 ```
-# Step 1: Authenticate Docker with AWS ECR
-
+# Step 1: Authenticate AWS ECR
 export AWS_ACCESS_KEY_ID=(...)
 export AWS_SECRET_ACCESS_KEY=(...)
-export AWS_DEFAULT_REGION=eu-central-1
 
-aws ecr get-login-password --region $AWS_DEFAULT_REGION \
+aws ecr get-login-password --region eu-central-1 \
   | docker login --username AWS --password-stdin 897649280006.dkr.ecr.eu-central-1.amazonaws.com
 
 # Step 2: Pull the Routing Site image
@@ -158,7 +156,7 @@ import FlinkDeepLink
 2. Initialize your FLINK.deeplink instance:
 
 ```swift
-let flink = DeepLink(config: .init(
+let flink = try! DeepLink(config: .init(
     retrievalType: .always,
     targetAppIdentifier: "com.your.app.identifier",
     licenseKey: "<the license key you received>"
@@ -168,6 +166,7 @@ let flink = DeepLink(config: .init(
 The configuration options include:
 - `retrievalType`: Specifies when to retrieve the deep link (`.always` to retrieve on each invocation, or `.deferred` to only retrieve once after installation)
 - `targetAppIdentifier`: The deep link's target app identifier, as specified in your FLINK.deeplink Routing Site configuration (`DEEP_LINK_TARGET_APP_IDENTIFIER`).
+- `licenseKey`: The license key you received with your activation
 
 3. Retrieve the deferred deep link:
 
@@ -190,7 +189,7 @@ import SwiftUI
 import FlinkDeepLink
 
 struct ContentView: View {
-    let flink = DeepLink(config: .init(
+    let flink = try! DeepLink(config: .init(
         retrievalType: .deferred,
         targetAppIdentifier: "com.flinklink.demo",
         licenseKey: "<the license key you received>"
