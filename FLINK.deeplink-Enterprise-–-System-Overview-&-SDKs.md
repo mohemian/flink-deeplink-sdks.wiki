@@ -263,6 +263,8 @@ override fun onWindowFocusChanged(hasFocus: Boolean) {
 }
 ```
 
+We recommend using the latest version of Kotlin 2.
+
 ## 📕 License
 
 The FLINK.deeplink mobile SDKs are licensed under a proprietary license as specified in [LICENSE](https://github.com/mohemian/flink-deeplink-sdks/blob/main/LICENSE).
