@@ -137,7 +137,7 @@ source 'https://cdn.cocoapods.org'
 
 target 'YourApp' do
   use_frameworks!
-  pod 'FlinkDeepLink'
+  pod 'FlinkDeepLink', '1.0.0-beta'
 end
 ```
 
