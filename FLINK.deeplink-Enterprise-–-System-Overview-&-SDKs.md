@@ -119,6 +119,9 @@ DEEP_LINK_TARGET_APP_IDENTIFIER=com.example.app
 
 # Allowed origin domain for incoming deep links
 DEEP_LINK_ORIGIN=https://example.com
+
+# The license key you received with your activation
+FLINK_LICENSE="ey(...)"
 ```
 
 Access to the private container image and registry token is provided on request.
@@ -137,7 +140,7 @@ source 'https://cdn.cocoapods.org'
 
 target 'YourApp' do
   use_frameworks!
-  pod 'FlinkDeepLink', '1.0.0-beta'
+  pod 'FlinkDeepLink', '2.0.0'
 end
 ```
 
